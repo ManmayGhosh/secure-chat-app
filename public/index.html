@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Chat</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ---------- AUTH VIEW ---------- -->
+  <section id="auth-view" class="view">
+    <div class="auth-card">
+      <h1>Secure Chat</h1>
+
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Log In</button>
+        <button id="tab-register" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" autocomplete="email" required />
+
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required />
+
+        <button type="submit">Log In</button>
+        <p class="error" id="login-error"></p>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <label for="register-username">Username</label>
+        <input id="register-username" type="text" autocomplete="username" minlength="3" maxlength="30" required />
+
+        <label for="register-email">Email</label>
+        <input id="register-email" type="email" autocomplete="email" required />
+
+        <label for="register-password">Password</label>
+        <input id="register-password" type="password" autocomplete="new-password" minlength="8" required />
+        <small>At least 8 characters, with upper/lowercase letters and a number.</small>
+
+        <button type="submit">Create Account</button>
+        <p class="error" id="register-error"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ---------- CHAT VIEW ---------- -->
+  <section id="chat-view" class="view hidden">
+    <header class="chat-header">
+      <span>Room: <strong id="current-room">general</strong></span>
+      <span>Signed in as <strong id="current-username"></strong></span>
+      <button id="logout-btn" type="button">Log Out</button>
+    </header>
+
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <p id="typing-indicator" class="typing-indicator"></p>
+
+    <form id="message-form" class="message-form">
+      <input
+        id="message-input"
+        type="text"
+        maxlength="2000"
+        autocomplete="off"
+        placeholder="Type a message..."
+        required
+      />
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
