@@ -3,7 +3,7 @@
 A real-time web chat application with JWT authentication, built with Node.js, Express, Socket.IO, and MongoDB — designed to run in Docker.
 
 
-**[Live demo](https://spam-toxic-detector.onrender.com)**
+**[Live demo](https://secure-chat-app-5yn3.onrender.com)**
 ---
 
 ## Quick Start (Docker)
