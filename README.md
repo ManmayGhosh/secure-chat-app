@@ -72,3 +72,13 @@ secure-chat-app/
 - MongoDB not exposed to the host network, requires authentication
 - Container-level `no-new-privileges`, health checks on both services
 - Boots in production only if secrets don't match the placeholder defaults
+
+
+Secure Real-Time Web Chat Application | Node.js, Express, Socket.IO, MongoDB, JWT, Docker    Aug 2026 – Present
+-  Architected a full-stack chat platform with JWT access/refresh token rotation, bcrypt password
+   hashing, and httpOnly cookie sessions to prevent token theft via XSS
+-  Hardened the API against NoSQL injection, XSS, and CSRF using request sanitization, strict CSP
+   headers, and automatic account lockout after 5 failed login attempts
+-  Built a WebSocket layer (Socket.IO) with rooms, live typing indicators, and per-session rate
+   limiting (20 msgs/10s); containerized with a multi-stage, non-root Docker build and deployed to
+   production via Render + MongoDB Atlas
